@@ -164,14 +164,12 @@ function stage(shot) {
   g.round = 4; g.coin = 9; g.weatherIdx = 0; // Monsoon
   g.floodIn = 1; g.floodRow = 2; g.floodSuit = 'Silk';
   g.playerLife = 18; g.rivalLife = 11;
-  g.selected = 0; g.cursor = 4; g.hintCell = 4;
-  g.hint = "Place Silk 7 in row 2: 17 vs Mira's 12 — you take the row.";
+  g.selected = 0; g.cursor = 4; g.hintCell = 4; g.turn = 'player'; g.shake = 0;
+  g.hint = "Silk 7 to row 2: 17 vs 12 — you take the row.";
   g.log = [
+    'FLOOD! Row 3 drowned under Silk water.',
+    'You took it 13 vs 9 — Mira loses 4 Life.',
     'Mira moors Tide 8 "Undertow" in row 2.',
-    'Combo ropes x2: +2 Coin. Salt holds the top stalls.',
-    'FLOOD! Row 3 drowns under Silk water. 1 card washed away.',
-    'You take the Silk row 13 vs 9 — Mira loses 4 Life, +3 Coin.',
-    'Intent: Mira will flood the Silk row (row 3) in 1.',
   ];
   g.stats = { placed: 11, combos: 5, washed: 2, rafted: 3, damageDealt: 14, damageTaken: 9 };
   if (shot === 'win') {
@@ -181,7 +179,7 @@ function stage(shot) {
     g.screen = 'boon';
   }
   if (shot === 'loss') {
-    g.playerLife = 0; g.rivalLife = 14;
+    g.playerLife = 0; g.rivalLife = 14; g.floodIn = 2; g.shake = 0;
     g.board[0] = null; g.board[1] = null; g.board[3] = null; g.board[6] = null; g.board[8] = null;
     g.washed = [{ card: stageCard('Silk', 7, 'Rose Bolt', 'plain', ''), owner: 'you', idx: 4, value: 7 }];
     g.screen = 'loss';
